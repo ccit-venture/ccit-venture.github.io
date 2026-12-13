@@ -7,7 +7,7 @@ const showcasesCollection = defineCollection({
     productName: z.string(),
     tagline: z.string(),
     jurusan: z.enum(['FSD', 'ISA', 'DCM']),
-    status: z.enum(['In-Incubation', 'Launched', 'Archived']),
+    status: z.enum(['Beta', 'Under Enhancement', 'Launched']),
     description: z.string().optional(),
     image: z.string().optional(),
     team: z.array(z.string()).optional(),
@@ -47,7 +47,7 @@ const batchesCollection = defineCollection({
       name: z.string(),
       tagline: z.string(),
       description: z.string(),
-      status: z.string(),
+      status: z.enum(['Berhasil Pitching', 'Tidak Hadir Pitching']),
     })).optional(),
     students: z.array(z.object({
       name: z.string(),
@@ -55,6 +55,11 @@ const batchesCollection = defineCollection({
       class: z.string(),
       group: z.string(),
       year: z.string(),
+    })).optional(),
+    winners: z.array(z.object({
+      rank: z.number(),
+      project: z.string(),
+      note: z.string().optional(),
     })).optional(),
   }),
 });

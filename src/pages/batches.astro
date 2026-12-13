@@ -102,6 +102,17 @@ const formatDate = (date: Date) => {
                       </span>
                     </div>
                   )}
+
+                  {batch.data.winners && batch.data.winners.length > 0 && (
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 11-12 0V4zm12 0h3v3a3 3 0 01-3 3M6 4H3v3a3 3 0 003 3" />
+                      </svg>
+                      <span class="text-sm text-slate-700 font-medium">
+                        Juara 1: {batch.data.winners.find((w) => w.rank === 1)?.project}
+                      </span>
+                    </div>
+                  )}
                   
                   <div class="ml-auto flex items-center text-indigo-600 text-sm font-medium">
                     Lihat Detail

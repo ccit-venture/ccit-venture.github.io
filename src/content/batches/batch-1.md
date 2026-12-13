@@ -4,105 +4,113 @@ name: Manggala
 startDate: 2026-03-01
 endDate: 2026-08-31
 status: Active
-description: Batch pertama CCIT Venture Studio yang menampung 19 tim mahasiswa 
+description: Batch pertama CCIT Venture Studio yang menampung 20 tim mahasiswa 
   dari berbagai jurusan. Batch ini menjadi fondasi program inkubasi dengan fokus
   pada produk digital di sektor edukasi, kesehatan, keamanan siber, dan UMKM.
 totalProjects: 19
+winners:
+  - rank: 1
+    project: Cuit Box
+  - rank: 2
+    project: Sat Set Tap
+  - rank: 3
+    project: 'Protocol: Elysium'
 projects:
   - name: AMANIN
     tagline: Cek Link dan Pesan Mencurigakan dengan Cepat dan Aman
     description: Platform verifikasi keamanan untuk mendeteksi link phishing dan
       pesan penipuan menggunakan Google Safe Browsing API dan AI Gemini
-    status: Active
+    status: Tidak Hadir Pitching
   - name: CampusCash.Com
     tagline: Track Your Money, Enjoy Campus Life
     description: Aplikasi pencatat pengeluaran harian yang dirancang khusus 
       untuk pola pengeluaran mahasiswa
-    status: Active
+    status: Tidak Hadir Pitching
   - name: HABIT-LOGIC
     tagline: Ubah data jadi pola, kuasai dirimu sepenuhnya
     description: Aplikasi habit tracker dengan analisis korelasi untuk memahami 
       pengaruh aktivitas harian terhadap produktivitas
-    status: Active
+    status: Tidak Hadir Pitching
   - name: KitaAtur.com
     tagline: Simple HR Management for Small Teams
     description: Sistem HRIS SaaS sederhana untuk perusahaan kecil dengan fitur 
       absensi, manajemen karyawan, dan pengajuan izin/cuti
-    status: Active
+    status: Tidak Hadir Pitching
   - name: Lost&Found Platform
     tagline: Find What's Lost, Return What's Found
     description: Platform terpusat untuk melaporkan dan mencari barang hilang 
       atau ditemukan di area kampus
-    status: Active
+    status: Berhasil Pitching
   - name: OneBite.Com
     tagline: Stop deciding. Start eating
     description: Aplikasi web berbasis lokasi yang memberikan rekomendasi 
       restoran tunggal untuk kelompok yang kesulitan mengambil keputusan
-    status: Active
+    status: Tidak Hadir Pitching
   - name: Papel.com
     tagline: Smart Templates, Professional Results
     description: Platform pembuatan dokumen profesional seperti CV dan cover 
       letter dengan template terstruktur dan kustomisasi gratis
-    status: Active
-  - name: PHOTOBOX
+    status: Tidak Hadir Pitching
+  - name: Cuit Box
     tagline: Photobox Interactive System
     description: Sistem photobox digital dengan fitur kamera otomatis, 
       filter/frame, dan QR code untuk download foto
-    status: Active
+    status: Berhasil Pitching
   - name: 'Protocol: Elysium'
     tagline: Where Gaming Meets Cyber-Security Mastery
     description: Game edukasi cybersecurity berbasis battle strategi dengan 18 
       karakter yang merepresentasikan ancaman dan alat keamanan siber
-    status: Active
+    status: Berhasil Pitching
   - name: SafeDoor
     tagline: Real-time door monitoring for smarter home security
     description: Sistem monitoring pintu berbasis IoT dengan sensor magnet dan 
       notifikasi real-time melalui aplikasi web
-    status: Active
+    status: Berhasil Pitching
   - name: SalesLedger
     tagline: Snap the Invoice, Let the System Do the Rest
     description: Sistem digital rekap setoran sales dengan fitur OCR untuk input
       faktur otomatis dan tracking pembayaran bertahap
-    status: Active
+    status: Berhasil Pitching
+  - name: Sat Set Tap
+    tagline: Tap Kartu, Masuk Tanpa Antre
+    description: Sistem manajemen akses event berbasis IoT untuk tap e-KTP lewat
+      LoRa Mesh tanpa QR atau gelang, dibangun dengan ESP32 dan Raspberry Pi
+    status: Berhasil Pitching
   - name: SpecMate
     tagline: Your Intelligent Tech-Buying Companion
     description: Platform perbandingan gadget dengan Worth It Index untuk 
       membantu pengguna memilih produk berdasarkan data dan harga pasar 
       Indonesia
-    status: Active
+    status: Tidak Hadir Pitching
   - name: VizLyst
     tagline: Prediksi tepat – Usaha melesat
     description: Sistem manajemen stok UMKM dengan fitur prediksi otomatis 
       berbasis data historis untuk mencegah barang habis atau menumpuk
-    status: Active
+    status: Tidak Hadir Pitching
   - name: WarasDigital.com
     tagline: Keamanan Siber dalam Bahasa Manusia
     description: Platform simulasi keamanan siber dengan bahasa yang mudah 
       dipahami untuk melatih pengenalan pola penipuan secara langsung
-    status: Active
+    status: Tidak Hadir Pitching
   - name: Moegypt.com
     tagline: Conquer the Dungeons. Complete the Quests. Top the Leaderboard
     description: Platform RPG dungeon yang menjadikan sekolah sebagai side quest
       dengan sistem Avatar + Companion untuk meningkatkan engagement siswa
-    status: Active
+    status: Tidak Hadir Pitching
   - name: THE JESTER'S ZERO HOUR
     tagline: The fool who tries to save the world — and destroys it every time
     description: Narrative card game roguelike dengan sistem kartu sebagai moral
       currency dan konsekuensi permanen pada cerita
-    status: Active
+    status: Berhasil Pitching
   - name: VISIO.ID
     tagline: AI Search Visibility Platform untuk Brand Lokal Indonesia
     description: Platform untuk membantu brand lokal memahami dan meningkatkan 
       kehadiran mereka di AI search engines seperti ChatGPT dan Perplexity
-    status: Active
+    status: Tidak Hadir Pitching
   - name: MINDS
     tagline: sedang dalam verifikasi & pengawasan
     description: sedang dalam verifikasi & pengawasan
-    status: Active
-  - name: ZeroState
-    tagline: sedang dalam verifikasi & pengawasan
-    description: sedang dalam verifikasi & pengawasan
-    status: Active
+    status: Tidak Hadir Pitching
 students:
   - name: Arlow Devon Hargraves Takkas Sinaga
     nim: '-'
@@ -198,52 +206,52 @@ students:
   - name: Khanza Haura
     nim: '2421010088'
     class: '4FSD2'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Vany Putri Handayani
     nim: '2421010221'
     class: '4FSD3'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Aidan Rabbihafiz Joe
     nim: '2421010010'
     class: '4FSD2'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Abdurrahman Wafi Adzima Ramadhan
     nim: '2421010003'
     class: '4ISA1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Antonio Benedictus Harianja
     nim: '2421010025'
     class: '4ISA1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Zahra Alifia Rahma
     nim: '2421010228'
     class: '4ISA1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Vincentius Aleria
     nim: '2431030287'
     class: '4CM-AN1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Muhammad Rayhan Alfaiz
     nim: '2431030264'
     class: '4CM-AN1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Ahmad Faiz Rabbani
     nim: '2431030235'
     class: '4CM-AN1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Zulfarida
     nim: '2421010231'
     class: '4FSD1'
-    group: PHOTOBOX
+    group: Cuit Box
     year: '2024'
   - name: Agung Wishnu Wardana
     nim: '2521010174'
@@ -300,6 +308,16 @@ students:
     class: '2FSD2'
     group: SalesLedger
     year: '2025'
+  - name: Muhammad Yanuar Andrianto Putra
+    nim: '2421010160'
+    class: '3ISA1'
+    group: Sat Set Tap
+    year: '2024'
+  - name: Rezan Dzaky Ambrita
+    nim: '2421010195'
+    class: '3ISA1'
+    group: Sat Set Tap
+    year: '2024'
   - name: Jamilurrahman
     nim: '2421010078'
     class: '4FSD2'

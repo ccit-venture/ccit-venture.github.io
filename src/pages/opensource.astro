@@ -5,53 +5,46 @@ import { base } from '../lib/base';
 
 const projects = [
   {
-    name: 'PhotoBox',
+    name: 'Cuit Box',
     desc: 'Sistem photobox digital dengan fitur kamera otomatis, filter/frame, dan QR code untuk download foto.',
     isNew: false,
     tags: ['Desktop', 'Electron'],
+    repo: '',
   },
   {
     name: 'Lost & Found',
     desc: 'Platform terpusat untuk melaporkan dan mencari barang hilang atau ditemukan di area kampus.',
     isNew: false,
     tags: ['Web'],
+    repo: '',
   },
   {
     name: 'Sat Set Tap',
-    desc: 'Sistem IoT dan web untuk akses masuk konser menggunakan LoRa dan KTP.',
+    desc: 'Sistem IoT dan web untuk manajemen akses event: tap e-KTP via LoRa mesh tanpa QR atau gelang. ESP32 + Raspberry Pi.',
     isNew: false,
     tags: ['IoT', 'Web'],
+    repo: 'https://github.com/ccit-venture/sat-set-tap',
   },
   {
-    name: 'CampusCash',
-    desc: 'Aplikasi pencatat pengeluaran harian yang dirancang khusus untuk pola pengeluaran mahasiswa.',
-    isNew: false,
-    tags: ['Web'],
-  },
-  {
-    name: 'SalesLedger',
-    desc: 'Sistem digital rekap setoran sales dengan fitur OCR untuk input faktur otomatis dan tracking pembayaran bertahap.',
-    isNew: false,
-    tags: ['Web'],
-  },
-  {
-    name: 'Online Pub5',
-    desc: 'Aplikasi web untuk membuat dokumen seperti majalah dalam format PDF.',
+    name: 'Dider',
+    desc: 'Dider (Digital Reader): unggah PDF, pembaca membukanya sebagai flipbook di browser. Dipakai publikasi CCIT FTUI.',
     isNew: true,
     tags: ['Web'],
+    repo: 'https://github.com/ccit-venture/dider',
   },
   {
     name: 'CoSign',
-    desc: 'Aplikasi web ala blush.design untuk anak CM berbagi portofolio.',
+    desc: 'Aplikasi web ala blush.design untuk anak CM berbagi portofolio karya: share, explore, bangun identitas angkatan.',
     isNew: true,
     tags: ['Web'],
+    repo: 'https://github.com/ccit-venture/cosign',
   },
 ];
 ---
 
 <Layout
   title="Open Source Projects · CCIT Venture Studio"
-  description="Proyek open source CCIT Venture Studio: 5 proyek Batch 1 (Manggala) dan 2 proyek baru untuk kontribusi: PhotoBox, Lost & Found, Sat Set Tap, CampusCash, SalesLedger, Online Pub5, CoSign."
+  description="Proyek open source CCIT Venture Studio: 3 proyek Batch 1 (Manggala) dan 2 proyek baru untuk kontribusi: Cuit Box, Lost & Found, Sat Set Tap, Dider, CoSign."
 >
   <Navbar />
   <main>
@@ -61,10 +54,16 @@ const projects = [
         <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6">
           Jalur <span class="text-indigo-600">Open Source</span>
         </h1>
-        <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
-          Tidak semua orang ingin jadi founder, dan itu tidak apa-apa. Kalau kamu lebih suka berkontribusi ke kode yang sudah ada, jalur ini cocok buatmu: kerjakan
-          <strong>5 proyek Batch 1 (Manggala)</strong> dan <strong>2 proyek baru</strong> yang dibuka untuk umum, atau mulai repository-mu sendiri.
-          Setiap kontribusi yang kamu kirim akan direview langsung oleh Pak Hudya, jadi kamu dapat umpan balik dari praktisi berpengalaman.
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-6">
+          CCIT FTUI membuka peluang bagi mahasiswa yang ingin menulis kode di proyek <strong>open source</strong>. Proyeknya sudah dipilih dan disiapkan,
+          jadi kamu langsung masuk ke codebase nyata yang dipakai orang, bukan tugas latihan.
+        </p>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-6">
+          Pilih satu dari <strong>3 proyek Batch 1 (Manggala)</strong> atau <strong>2 proyek baru</strong> yang dibuka untuk umum, atau usulkan proyek open source-mu sendiri.
+        </p>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
+          Setiap kontribusi dibimbing langsung oleh Pak Hudya. Yang dilatih bukan sekadar membuat produk jadi dengan AI, tapi <strong>cara berpikir produk</strong>:
+          bagaimana alurnya, bagaimana pengguna bisa memakainya tanpa berpikir dua kali, dan aspek lain dalam product development.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href={`${base}register`} class="btn-primary">
@@ -81,8 +80,8 @@ const projects = [
     <section class="py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold text-slate-900 text-center mb-4">Proyek yang Dibuka</h2>
-        <p class="text-slate-600 text-center max-w-2xl mx-auto mb-12">
-          Repository akan dipublish bertahap. Pilih satu yang menarik, pelajari codebase-nya, dan mulai kontribusi.
+        <p class="text-slate-600 text-center max-w-xl mx-auto mb-12">
+          Repository dibuka bertahap. Pilih satu, pelajari codebase-nya, lalu kirim pull request pertama kamu.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {
@@ -103,12 +102,18 @@ const projects = [
                   <div class="flex flex-wrap gap-2">
                     {p.tags.map((t) => <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-medium">{t}</span>)}
                   </div>
-                  <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-mono font-medium hover:bg-slate-700 transition-colors duration-200 shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    GitHub
-                  </a>
+                  {p.repo ? (
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-mono font-medium hover:bg-slate-700 transition-colors duration-200 shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                      </svg>
+                      GitHub
+                    </a>
+                  ) : (
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 text-xs font-mono font-medium shrink-0 cursor-default" title="Repository segera dipublish">
+                      Segera
+                    </span>
+                  )}
                 </div>
               </div>
             ))
