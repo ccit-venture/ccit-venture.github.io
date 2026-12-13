@@ -295,6 +295,11 @@ students:
     class: '2ISA1'
     group: SalesLedger
     year: '2025'
+  - name: Muhammad Nabil Sakha Alefqi
+    nim: '-'
+    class: '2FSD2'
+    group: SalesLedger
+    year: '2025'
   - name: Jamilurrahman
     nim: '2421010078'
     class: '4FSD2'
