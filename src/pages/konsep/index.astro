@@ -1,0 +1,51 @@
+---
+import { base } from '../../lib/base';
+const concepts = [
+  { name: 'Taman Ide', description: 'Hangat dan organik. Menggunakan bentuk seperti halaman dan label kebun untuk menggambarkan proses mengembangkan ide.', href: `${base}konsep/taman-ide/`, className: 'garden', label: 'Hangat dan organik' },
+  { name: 'Creative Playground', description: 'Berani dan ekspresif. Bidang warna dan tata letak yang tidak seragam memberi kesan ruang untuk bereksperimen.', href: `${base}konsep/creative-playground/`, className: 'play', label: 'Ekspresif dan berani' },
+  { name: 'Studio Bareng', description: 'Personal dan editorial. Tipografi dan catatan karya menempatkan cerita mahasiswa di depan.', href: `${base}konsep/studio-bareng/`, className: 'studio', label: 'Personal dan kolaboratif' },
+];
+---
+<!doctype html>
+<html lang="id">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Pilihan konsep | CCIT Venture Studio</title><meta name="description" content="Bandingkan tiga pratinjau desain CCIT Venture Studio." /></head>
+<body>
+  <header><a href={base} class="brand">CCIT <span>Venture Studio</span></a><a href={base}>Kembali ke website</a></header>
+  <main><div class="intro"><p class="label">Pratinjau desain</p><h1>Suasana baru untuk Venture Studio.</h1><p>Ketiga konsep menggunakan konten program yang sama. Buka masing-masing untuk membandingkan warna, susunan halaman, dan cara bercerita.</p></div>
+    <div class="concepts">{concepts.map((concept, index) => <article class:list={['concept', concept.className]}><div class="concept-art"><span>Konsep {index + 1}</span><strong>{concept.name}</strong><small>{concept.label}</small></div><div class="content"><h2>{concept.name}</h2><p>{concept.description}</p><a href={concept.href}>Lihat {concept.name} <span aria-hidden="true">→</span></a></div></article>)}</div>
+  </main>
+  <footer>Pratinjau ini belum menggantikan website utama.</footer>
+</body>
+</html>
+<style>
+  :global(*) { box-sizing:border-box; }
+  :global(body) { margin:0; color:#302824; background:#fbf8f0; font-family:Arial,sans-serif; }
+  :global(a) { color:inherit; cursor:pointer; }
+  :global(a:focus-visible) { outline:3px solid currentColor; outline-offset:4px; }
+  :global(a:hover) { text-decoration-thickness:2px; text-underline-offset:4px; }
+  header, main, footer { max-width:1200px; margin:auto; padding-inline:28px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:90px; border-bottom:1px solid #766c60; }
+  header > a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:bold; }
+  .brand { text-decoration:none; font-size:21px; letter-spacing:-.04em; gap:5px; }
+  .brand span { font-weight:400; }
+  .intro { max-width:760px; padding:82px 0 55px; }
+  .label { font-size:13px; font-weight:bold; color:#883b2d; }
+  h1 { font:normal clamp(45px,6.5vw,76px)/1.03 Georgia,serif; letter-spacing:-.05em; margin:20px 0; }
+  .intro > p:last-child { font-size:18px; line-height:1.7; max-width:640px; }
+  .concepts { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .concept { border-top:2px solid #302824; }
+  .concept-art { min-height:230px; display:flex; flex-direction:column; justify-content:space-between; padding:24px; }
+  .concept-art span, .concept-art small { font-size:13px; font-weight:bold; }
+  .concept-art strong { font:italic 44px/1 Georgia,serif; letter-spacing:-.06em; }
+  .garden .concept-art { background:#dceacb; color:#193b2a; border-radius:42% 42% 0 0; }
+  .play .concept-art { background:#f4ce4f; color:#241d41; }
+  .play .concept-art strong { font:900 39px/.95 Arial,sans-serif; letter-spacing:-.06em; }
+  .studio .concept-art { background:#efd0c2; color:#3d2826; }
+  .content { padding:20px 0 0; }
+  h2 { font-size:23px; margin:0; }
+  .content p { font-size:15px; line-height:1.65; min-height:75px; }
+  .content a { display:inline-flex; min-height:44px; align-items:center; gap:12px; font-weight:bold; }
+  footer { padding-top:75px; padding-bottom:35px; font-size:13px; }
+  @media(max-width:850px) { .concepts { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:550px) { header, main, footer { padding-inline:20px; } header { flex-wrap:wrap; padding-block:14px; } .intro { padding:55px 0 35px; } .concepts { grid-template-columns:1fr; gap:35px; } .content p { min-height:0; } }
+</style>

@@ -1,0 +1,159 @@
+---
+import { base } from '../../lib/base';
+import Garden from '../../components/konsep/Garden.astro';
+import Playground from '../../components/konsep/Playground.astro';
+import Studio from '../../components/konsep/Studio.astro';
+
+export function getStaticPaths() {
+  return ['taman-ide', 'creative-playground', 'studio-bareng'].map((konsep) => ({ params: { konsep } }));
+}
+
+const slug = Astro.params.konsep;
+const concepts = {
+  'taman-ide': { name: 'Taman Ide', title: 'Ide butuh tempat untuk tumbuh.', intro: 'CCIT Venture Studio adalah program inkubasi tempat mahasiswa mengembangkan ide menjadi produk digital, bersama mentor dan teman satu tim.', projectHeading: 'Dari masalah sehari-hari, jadi produk.', learnHeading: 'Bekal untuk mengembangkan ide.', communityHeading: 'Ada teman sepanjang prosesnya.' },
+  'creative-playground': { name: 'Creative Playground', title: 'Punya ide? Mari dicoba.', intro: 'Bawa pertanyaanmu ke CCIT Venture Studio. Di sini mahasiswa menguji ide, membuat produk, dan belajar dari masukan.', projectHeading: 'Sudah dicoba oleh teman-teman.', learnHeading: 'Pilih bahan belajarmu.', communityHeading: 'Lebih seru kalau ada teman diskusi.' },
+  'studio-bareng': { name: 'Studio Bareng', title: 'Karya yang dibuat bersama.', intro: 'Di CCIT Venture Studio, mahasiswa mengembangkan produk digital bersama tim dan mentor. Kenalan dengan karya dan orang-orang di baliknya.', projectHeading: 'Cerita di balik karya.', learnHeading: 'Catatan untuk mulai berkarya.', communityHeading: 'Kenalan dengan orang-orangnya.' },
+};
+const c = concepts[slug as keyof typeof concepts];
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{c.name} | Pratinjau CCIT Venture Studio</title>
+  <meta name="description" content={`Pratinjau desain ${c.name} untuk CCIT Venture Studio.`} />
+</head>
+<body class={slug}>
+  <a class="skip-link" href="#konten">Langsung ke konten</a>
+  <div class="preview"><span>Pratinjau: {c.name}</span><a href={`${base}konsep/`}>Bandingkan konsep</a></div>
+  <header class="header wrap">
+    <a class="brand" href={base}>CCIT<br /><span>Venture Studio</span></a>
+    <nav aria-label="Navigasi halaman"><a href="#karya">Karya</a><a href="#belajar">Materi</a><a href="#komunitas">Komunitas</a></nav>
+    <a class="header-link" href={`${base}program`}>Tentang program</a>
+  </header>
+  <main id="konten">
+    {slug === 'taman-ide' ? (
+      <section class="hero garden-hero wrap">
+        <div class="hero-copy"><p class="kicker">Untuk ide mahasiswa CCIT</p><h1>{c.title}</h1><p class="intro">{c.intro}</p><a class="button" href={`${base}program`}>Kenali programnya</a></div>
+        <aside class="garden-note"><p class="note-label">Dari koleksi karya mahasiswa</p><p class="note-name">Sales<br />Ledger</p><p>Pencatatan faktur dan setoran sales, berawal dari kebutuhan sehari-hari.</p><a href={`${base}showcases`}>Lihat karya mahasiswa</a></aside>
+        <p class="garden-caption">Belajar, mencoba, lalu memperbaiki bersama.</p>
+      </section>
+    ) : slug === 'creative-playground' ? (
+      <section class="hero play-hero wrap">
+        <div class="play-title"><p class="kicker">CCIT Venture Studio / Ruang eksperimen</p><h1>{c.title}</h1></div>
+        <div class="play-intro"><p class="intro">{c.intro}</p><a class="button" href={`${base}program`}>Kenali programnya</a></div>
+        <div class="play-strip"><span>Ide di atas kertas</span><span>Prototipe</span><span>Masukan pengguna</span></div>
+      </section>
+    ) : (
+      <section class="hero studio-hero wrap">
+        <div class="studio-heading"><p class="kicker">CCIT Venture Studio / Catatan dari studio</p><h1>{c.title}</h1><p class="intro">{c.intro}</p><a class="button" href={`${base}program`}>Kenali programnya</a></div>
+        <aside class="studio-note"><p class="note-label">Dari Batch 1</p><h2>Sat Set Tap</h2><p>Muhammad Yanuar Andrianto Putra dan Rezan Dzaky Ambrita membuat sistem akses acara menggunakan kartu.</p><a href={`${base}showcases`}>Baca tentang karyanya</a></aside>
+      </section>
+    )}
+    {slug === 'taman-ide' ? <Garden /> : slug === 'creative-playground' ? <Playground /> : <Studio /> }
+    <section class="closing"><div class="wrap closing-inner"><div><p class="kicker">CCIT Venture Studio</p><h2>Mau ikut mengembangkan ide?</h2><p>Baca informasi pendaftaran dan cari tahu langkah berikutnya.</p></div><a class="button" href={`${base}register`}>Lihat pendaftaran</a></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href={base}>CCIT<br /><span>Venture Studio</span></a><p>Pratinjau desain, belum menggantikan website utama.</p><a href={`${base}konsep/`}>Kembali ke pilihan konsep</a></footer>
+</body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, sans-serif; }
+  :global(a) { color: inherit; cursor: pointer; }
+  :global(a:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; }
+  @font-face { font-family:Fraunces; src:url('/fonts/fraunces-latin.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+  :global(.taman-ide) { --paper:#e8dcc7; --ink:#172e22; --tone:#8b9d83; --accent:#793c26; --solid:#203c2b; --heading:Fraunces,Georgia,serif; }
+  :global(.creative-playground) { --paper:#fff; --ink:#142c4b; --tone:#c3def1; --accent:#245b89; --solid:#174d7c; --heading:Arial,sans-serif; }
+  :global(.studio-bareng) { --paper:#e8e0c0; --ink:#261d1b; --tone:#d7b5a4; --accent:#863b30; --solid:#472d29; --heading:'Times New Roman',serif; }
+  .wrap { max-width: 1180px; padding-inline: 28px; margin-inline: auto; }
+  .skip-link { position:absolute; left:12px; top:-80px; z-index:10; background:white; padding:14px; }
+  .skip-link:focus { top:12px; }
+  .preview { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:4px 28px; background:var(--ink); color:white; font-size:13px; }
+  .preview a { display:inline-flex; align-items:center; min-height:44px; font-weight:bold; }
+  .header { min-height:92px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .brand { display:inline-flex; flex-direction:column; justify-content:center; min-height:44px; min-width:44px; font-size:24px; font-weight:900; letter-spacing:-.05em; line-height:.9; text-decoration:none; }
+  .brand span { font-size:13px; letter-spacing:0; }
+  .header nav { display:flex; gap:30px; }
+  .header nav a, .header-link { display:inline-flex; align-items:center; min-width:44px; min-height:44px; font-size:14px; font-weight:bold; text-decoration:none; }
+  .header-link { border-bottom:2px solid var(--ink); }
+  a:hover { text-decoration-thickness:2px; text-underline-offset:4px; }
+  a:active { transform:translateY(1px); }
+  .hero { padding-top:60px; padding-bottom:85px; }
+  .kicker { margin:0 0 18px; font-size:13px; font-weight:bold; }
+  h1, h2, h3, p { overflow-wrap:break-word; }
+  h1, h2 { font-family:var(--heading); letter-spacing:-.045em; }
+  h1 { margin:0; font-size:clamp(52px, 7vw, 94px); line-height:1.02; }
+  h2 { font-size:clamp(34px, 4.3vw, 55px); line-height:1.08; margin:0 0 20px; }
+  h3 { font-size:26px; margin:10px 0; letter-spacing:-.03em; }
+  p { line-height:1.65; }
+  .intro { font-size:18px; max-width:540px; margin:25px 0; }
+  .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 22px; background:var(--solid); color:white; text-decoration:none; font-weight:bold; border:2px solid var(--solid); border-radius:8px; }
+  .button:hover { text-decoration:underline; text-underline-offset:4px; }
+  .garden-hero { display:grid; grid-template-columns:1.1fr .75fr; gap:30px 10%; align-items:center; }
+  .garden-note { background:var(--tone); border-radius:46% 46% 8px 8px; min-height:390px; padding:70px 45px 35px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .note-label { font-size:13px; font-weight:bold; margin:0; }
+  .note-name { font:italic 56px/.95 Georgia,serif; letter-spacing:-.05em; margin:26px 0 12px; }
+  .garden-note a, .studio-note a { font-weight:bold; display:inline-flex; align-items:center; min-height:44px; }
+  .garden-caption { grid-column:1 / -1; border-top:1px solid var(--ink); padding-top:15px; margin:8px 0 0; font-size:14px; }
+  .play-hero { display:grid; grid-template-columns:1.2fr .8fr; gap:0; }
+  .play-title { background:var(--tone); padding:48px; }
+  .play-title h1 { font-weight:900; max-width:600px; }
+  .play-intro { background:var(--solid); color:white; padding:48px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; }
+  .play-intro .button { color:var(--ink); background:var(--tone); border-color:var(--tone); }
+  .play-strip { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px 34px; padding:20px 0; border-bottom:2px solid var(--ink); font-weight:bold; font-size:14px; }
+  .studio-hero { display:grid; grid-template-columns:1.25fr .7fr; gap:11%; align-items:end; border-bottom:1px solid var(--ink); }
+  .studio-heading h1 { font-style:italic; font-weight:normal; }
+  .studio-note { background:var(--tone); padding:35px; transform:rotate(2deg); }
+  .studio-note h2 { font-size:40px; margin-top:35px; }
+  .projects { padding-top:96px; padding-bottom:96px; }
+  .section-intro { max-width:700px; margin-bottom:36px; }
+  .project-list { border-top:2px solid var(--ink); }
+  .project { display:grid; grid-template-columns:.6fr 1fr 1.6fr; gap:28px; align-items:start; border-bottom:1px solid var(--ink); padding:24px 0; }
+  .project h3, .project p { margin:0; }
+  .project-meta { font-size:13px; font-weight:bold; }
+  .text-link { display:inline-flex; align-items:center; gap:12px; min-height:48px; margin-top:24px; font-weight:bold; }
+  .creative-playground .project-list { display:grid; grid-template-columns:1.4fr 1fr; gap:0 32px; border:0; }
+  .creative-playground .project { display:block; border-top:2px solid var(--ink); border-bottom:0; }
+  .creative-playground .project:first-child { grid-row:span 2; background:var(--tone); padding:30px; border:0; }
+  .creative-playground .project:first-child h3 { font-size:clamp(38px,5vw,60px); margin:50px 0 15px; }
+  .creative-playground .project h3 { margin:12px 0; }
+  .studio-bareng .project { grid-template-columns:.6fr 1fr 1.6fr; }
+  .learning { background:var(--tone); padding:85px 0; }
+  .learning-inner { display:grid; grid-template-columns:1fr 1fr; gap:12%; }
+  .learning-inner > div:first-child { max-width:470px; }
+  .module-list { border-top:1px solid var(--ink); }
+  .module-list a { display:flex; min-height:80px; flex-direction:column; justify-content:center; gap:6px; padding:16px 0; border-bottom:1px solid var(--ink); text-decoration:none; }
+  .module-list a:hover strong { text-decoration:underline; }
+  .module-list span { font-size:14px; line-height:1.4; }
+  .community { padding-top:100px; padding-bottom:100px; display:grid; grid-template-columns:1fr 1fr; gap:15%; }
+  .community-links { border-top:1px solid var(--ink); }
+  .community-links a { display:flex; min-height:62px; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--ink); font-weight:bold; text-decoration:none; }
+  .community-links a:hover { text-decoration:underline; }
+  .closing { background:var(--solid); color:white; }
+  .closing-inner { padding-top:55px; padding-bottom:55px; display:flex; justify-content:space-between; align-items:center; gap:30px; }
+  .closing .button { color:var(--ink); background:var(--paper); border-color:var(--paper); flex-shrink:0; }
+  .footer { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:42px; padding-bottom:42px; font-size:13px; }
+  .footer > a:last-child { display:inline-flex; align-items:center; min-height:44px; font-weight:bold; }
+  @media (max-width:900px) { .hero { padding-top:35px; } .garden-hero, .studio-hero { gap:35px; } .play-title, .play-intro { padding:32px; } .project { grid-template-columns:.6fr 1fr 1fr; gap:18px; } }
+  @media (max-width:680px) { .wrap { padding-inline:20px; } .preview { padding-inline:20px; } .header { flex-wrap:wrap; padding-block:18px; } .header nav { order:3; width:100%; justify-content:space-between; gap:12px; border-top:1px solid currentColor; } .hero { padding-top:30px; padding-bottom:60px; } h1 { font-size:clamp(46px, 11vw, 68px); } .garden-hero, .studio-hero, .play-hero, .learning-inner, .community { grid-template-columns:1fr; } .garden-note { min-height:300px; padding:60px 32px 28px; } .garden-caption, .play-strip { grid-column:auto; } .play-intro { min-height:230px; } .studio-note { transform:none; } .project, .studio-bareng .project { grid-template-columns:1fr; gap:8px; } .creative-playground .project-list { grid-template-columns:1fr; } .creative-playground .project:first-child { grid-row:auto; } .projects, .community { padding-top:65px; padding-bottom:65px; } .learning { padding:65px 0; } .learning-inner, .community { gap:30px; } .closing-inner, .footer { flex-direction:column; align-items:flex-start; } }
+  :global(.taman-ide) { background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.03' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  :global(.taman-ide) .garden-note { border-radius:32px; }
+  :global(.taman-ide) .note-name { font-family:Fraunces,Georgia,serif; }
+  :global(.taman-ide) .button { border-radius:20px; transition:transform .35s ease; }
+  :global(.taman-ide) .button:hover { transform:translateY(-3px); }
+  :global(.creative-playground) .play-title { border:0; border-radius:42% 18% 32% 12% / 25% 20% 30% 18%; transform:rotate(-2deg); }
+  :global(.creative-playground) .play-title h1 { text-shadow:2px 0 #9bbddb,-2px 0 #e9f5ff; }
+  :global(.creative-playground) .play-intro { background:#e6f3fb; color:#142c4b; border:0; border-radius:32px 90px 36px 70px; margin:26px 0 0 20px; transform:rotate(2deg); }
+  :global(.creative-playground) .play-intro .button { color:#fff; background:#174d7c; border-color:#174d7c; border-radius:24px; }
+  :global(.creative-playground) .play-strip { border-bottom:1px solid #527494; font-family:'Courier New',monospace; }
+  :global(.creative-playground) .closing { background:#174d7c; color:#fff; }
+  :global(.creative-playground) .closing .button { color:#142c4b; background:#fff; border-color:#fff; border-radius:24px; }
+  @media (max-width:680px) { :global(.creative-playground) .play-title { border-radius:55px 30px 60px 30px; transform:none; } :global(.creative-playground) .play-intro { margin:12px 0 0; transform:none; border-radius:28px 60px 30px 60px; } }
+  :global(.studio-bareng) { font-family:Arial,sans-serif; }
+  :global(.studio-bareng) .studio-note { transform:rotate(3deg); box-shadow:6px 6px 0 #793e38; }
+  :global(.studio-bareng) .studio-heading h1 { text-shadow:2px 0 #d7b0a5, -2px 0 #b5c7b9; }
+  :global(.studio-bareng) .kicker { font-family:'Courier New',monospace; }
+  @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } :global(.taman-ide) .button { transition:none; } }
+</style>
